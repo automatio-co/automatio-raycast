@@ -1,0 +1,13 @@
+{
+  "name": "automatio-raycast-tests",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Tests of the extension in ./automatio. Nothing here goes to the Raycast Store.",
+  "scripts": {
+    "test": "node --test --test-force-exit test/client.test.mjs test/views.test.mjs"
+  },
+  "devDependencies": {
+    "react-test-renderer": "19.3.1"
+  }
+}
