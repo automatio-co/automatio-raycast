@@ -1,6 +1,6 @@
 name: pictures
 # The real extension in the real Raycast app, for the store pictures.
-on: { workflow_dispatch: {}, push: { branches: [pictures] } }
+on: workflow_dispatch
 permissions: { contents: read }
 jobs:
   mac:
