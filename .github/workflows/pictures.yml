@@ -1,0 +1,16 @@
+name: pictures
+# The real extension in the real Raycast app, for the store pictures.
+on: { workflow_dispatch: {}, push: { branches: [pictures] } }
+permissions: { contents: read }
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: bash shots/mac.sh
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: pictures, path: out, retention-days: 5 }
