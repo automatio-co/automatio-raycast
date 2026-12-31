@@ -3,6 +3,8 @@ mkdir -p out; n=0
 shot(){ n=$((n+1)); screencapture -x "out/$(printf %02d $n)-$1.png"; }
 sw_vers; system_profiler SPDisplaysDataType | grep -i -E 'resolution|retina|UI looks'
 brew install --cask raycast > out/brew.log 2>&1; tail -3 out/brew.log
+xattr -dr com.apple.quarantine /Applications/Raycast.app
+brew install displayplacer > out/dp.log 2>&1; displayplacer list | grep -E 'Resolution|Scaling|mode [0-9]+:' | head -60
 defaults read /Applications/Raycast.app/Contents/Info.plist CFBundleShortVersionString
 sed -i '' 's#https://automatio.ai";#http://127.0.0.1:8787";#' automatio/src/lib/client.ts
 node shots/replay.mjs > out/replay.log 2>&1 &
