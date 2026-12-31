@@ -28,6 +28,6 @@ go "search-web?arguments=$Q"; all first
 words "aut_FAKE"; sleep 1; all key; key 36 "using command down"; sleep 9; all search; picture search
 go my-tasks; all tasks; picture tasks
 key 36; sleep 5; all result; picture result
-go "read-web-page?arguments=%7B%22url%22%3A%22https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FHeat_pump%22%7D" 7; all page; picture page
+go "read-web-page?arguments=%7B%22url%22%3A%22https%3A%2F%2Fdevguide.python.org%2Fversions%2F%22%7D" 7; all page; picture page
 go run-task; words "Which Python versions still get security fixes today, and until when?"; sleep 2; all run; picture run
 cat out/replay.log; tail -5 out/dev.log
