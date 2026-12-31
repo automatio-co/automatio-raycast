@@ -10,9 +10,14 @@ node shots/replay.mjs > out/replay.log 2>&1 &
 defaults write com.raycast.macos onboardingSkipped -bool true
 defaults write com.raycast.macos onboardingCompleted -bool true
 defaults write com.raycast.macos raycastShouldFollowSystemAppearance -bool false
-open -a Raycast; sleep 12; shot started
+open /Applications/Raycast.app; sleep 15; shot started; pgrep -lf Raycast | head
 ( cd automatio && npx ray develop > ../out/dev.log 2>&1 ) &
 sleep 25; shot develop; cat out/dev.log | tail -20
 open "raycast://extensions/automatio/automatio/search-web?arguments=%7B%22query%22%3A%22heat%20pumps%20in%20cold%20climates%20efficiency%22%7D"; sleep 6; shot deeplink
-osascript -e 'tell application "System Events" to get the name of every window of process "Raycast"' ; osascript -e 'tell application "System Events" to get entire contents of front window of process "Raycast"' 2>&1 | head -c 3000
-defaults read com.raycast.macos | head -60
+ui(){ osascript -e 'tell application "System Events" to tell process "Raycast" to get {role, name, description, position, size} of (every UI element of every window)' 2>&1 | head -c 1500; echo; }
+ui
+# the hotkey opens the root search
+osascript -e 'tell application "System Events" to key code 49 using option down'; sleep 3; shot hotkey; ui
+osascript -e 'tell application "System Events" to keystroke "search web"'; sleep 3; shot typed
+osascript -e 'tell application "System Events" to key code 36'; sleep 4; shot entered
+cat out/dev.log | tail -20; cat out/replay.log
